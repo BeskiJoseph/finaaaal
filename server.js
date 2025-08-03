@@ -6,6 +6,8 @@ const allowedOrigins = [
   'http://localhost:5173',
   'https://h-jj41dcn57-beskijosephs-projects.vercel.app'
 ];
+const app = express();
+const PORT = process.env.PORT || 5000;
 
 app.use(cors({
   origin: allowedOrigins,
@@ -21,8 +23,7 @@ const { logInfo, logError, logRequest, logWarn } = require('./utils/logger');
 
 const refactorRoutes = require('./routes/refactor');
 
-const app = express();
-const PORT = process.env.PORT || 5000;
+// ...existing code...
 
 // Enhanced security middleware
 app.use(helmet({
