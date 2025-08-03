@@ -1,18 +1,6 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-
-const allowedOrigins = [
-  'http://localhost:5173',
-  'https://h-jj41dcn57-beskijosephs-projects.vercel.app'
-];
-const app = express();
-const PORT = process.env.PORT || 5000;
-
-app.use(cors({
-  origin: allowedOrigins,
-  credentials: true
-}));
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const morgan = require('morgan');
@@ -20,10 +8,21 @@ const compression = require('compression');
 require('dotenv').config();
 
 const { logInfo, logError, logRequest, logWarn } = require('./utils/logger');
-
 const refactorRoutes = require('./routes/refactor');
 
-// ...existing code...
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://h-jj41dcn57-beskijosephs-projects.vercel.app'
+];
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+// CORS middleware (must be after app is defined)
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true
+}));
 
 // Enhanced security middleware
 app.use(helmet({
@@ -40,18 +39,6 @@ app.use(helmet({
 
 // Compression middleware
 app.use(compression());
-
-// Enhanced CORS configuration
-app.use(cors({
-  origin: [
-    process.env.CLIENT_URL || 'http://localhost:5173',
-    'http://localhost:8080',
-    'http://localhost:3000'
-  ],
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
-}));
 
 // Enhanced rate limiting
 const limiter = rateLimit({
